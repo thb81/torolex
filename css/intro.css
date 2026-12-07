@@ -1,0 +1,178 @@
+/* ==========================================================================
+   ToroLex Cinematic Intro Animation (Lightweight SVG + CSS)
+   Sequence: Dark stage -> Bull charges -> Matador evades -> Dust expands -> Reveal
+   ========================================================================== */
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: radial-gradient(ellipse at 50% 62%, #241418 0%, #0B080A 68%, #050406 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
+}
+
+.intro-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-stage {
+  position: relative;
+  width: min(760px, 94vw);
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro-arena-floor {
+  position: absolute;
+  bottom: 42px;
+  left: 6%;
+  right: 6%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(201, 162, 91, 0.55), transparent);
+}
+
+.intro-bull {
+  position: absolute;
+  bottom: 44px;
+  left: -260px;
+  width: 220px;
+  height: 145px;
+  animation: bullCharge 2.1s cubic-bezier(0.32, 0, 0.18, 1) 0.25s forwards;
+  filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.75));
+}
+
+.intro-matador {
+  position: absolute;
+  bottom: 44px;
+  right: 18%;
+  width: 145px;
+  height: 185px;
+  transform-origin: bottom center;
+  animation: matadorEvade 2.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.7));
+}
+
+.intro-cape {
+  transform-origin: 35% 38%;
+  animation: capeSweep 2.1s ease-out 0.25s forwards;
+}
+
+/* Dramatic Expanding Dust Cloud */
+.intro-dust-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dust-puff {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(226, 206, 178, 0.52) 0%, rgba(168, 134, 96, 0.28) 45%, rgba(22, 16, 18, 0) 75%);
+  opacity: 0;
+  transform: scale(0.15);
+  filter: blur(14px);
+}
+
+.dust-1 { width: 420px; height: 420px; animation: dustExpand 1.45s cubic-bezier(0.16, 1, 0.3, 1) 1.35s forwards; }
+.dust-2 { width: 680px; height: 520px; animation: dustExpandWide 1.55s cubic-bezier(0.16, 1, 0.3, 1) 1.42s forwards; }
+.dust-3 { width: 120vw; height: 120vh; background: radial-gradient(circle, rgba(210, 186, 152, 0.38) 0%, rgba(123, 30, 43, 0.16) 50%, rgba(10, 9, 11, 0.92) 85%); animation: dustScreenWash 1.5s ease-out 1.52s forwards; }
+
+.intro-wordmark {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  margin-top: 12px;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: wordmarkReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+.intro-wordmark h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 5vw, 48px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #F5EFE6;
+  margin: 0;
+}
+
+.intro-wordmark p {
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #C9A25B;
+  margin: 6px 0 0;
+}
+
+.intro-skip-btn {
+  position: fixed;
+  top: 22px;
+  right: 24px;
+  z-index: 1001;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(245, 239, 230, 0.1);
+  border: 1px solid rgba(245, 239, 230, 0.22);
+  color: #F5EFE6;
+  font-size: 13px;
+  font-weight: 600;
+  backdrop-filter: blur(12px);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.intro-skip-btn:hover { background: rgba(245, 239, 230, 0.2); transform: scale(1.03); }
+
+@keyframes bullCharge {
+  0% { left: -240px; transform: translateY(0) rotate(0deg); }
+  22% { transform: translateY(-4px) rotate(-1.5deg); }
+  45% { transform: translateY(2px) rotate(1deg); }
+  62% { left: 44%; transform: translateY(-3px) rotate(-2deg); }
+  100% { left: 108%; transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes matadorEvade {
+  0%, 48% { transform: translateX(0) rotate(0deg); }
+  64% { transform: translateX(36px) translateY(-10px) rotate(8deg); }
+  100% { transform: translateX(74px) translateY(0) rotate(2deg); opacity: 0.72; }
+}
+
+@keyframes capeSweep {
+  0%, 46% { transform: rotate(0deg) scaleX(1); }
+  64% { transform: rotate(-22deg) scaleX(1.22); }
+  100% { transform: rotate(-34deg) scaleX(1.1); }
+}
+
+@keyframes dustExpand {
+  0% { opacity: 0; transform: scale(0.2) translateY(40px); }
+  35% { opacity: 0.92; }
+  100% { opacity: 0; transform: scale(2.4) translateY(-30px); }
+}
+
+@keyframes dustExpandWide {
+  0% { opacity: 0; transform: scale(0.25); }
+  40% { opacity: 0.85; }
+  100% { opacity: 0; transform: scale(2.8); }
+}
+
+@keyframes dustScreenWash {
+  0% { opacity: 0; transform: scale(0.4); }
+  45% { opacity: 0.95; }
+  100% { opacity: 0; transform: scale(1.35); }
+}
+
+@keyframes wordmarkReveal {
+  to { opacity: 1; transform: translateY(0); }
+}
